@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>VIBE FORGE | Engineering Calculator</title>
+
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Шапка приложения -->
+    <header class="app-header">
+        <h1>Engineering Calculator</h1>
+        <p>VIBE FORGE | v0.1</p>
+    </header>
+
+    <!-- Основная часть -->
+    <main class="calculator">
+
+        <!-- Параметры детали -->
+        <section class="input-panel">
+            <h2>Параметры детали</h2>
+
+            <form id="calculator-form">
+
+                <!-- Выбор материала -->
+                <div class="form-group">
+                    <label for="material">Материал</label>
+
+                    <select id="material">
+                        <option value="steel">Сталь</option>
+                        <option value="aluminum">Алюминий</option>
+                        <option value="copper">Медь</option>
+                        <option value="brass">Латунь</option>
+                        <option value="titanium">Титан</option>
+                    </select>
+                </div>
+
+                <!-- Размеры детали -->
+                <div class="dimensions">
+
+                    <div class="form-group">
+                        <label for="length">Длина, мм</label>
+                        <input
+                            type="number"
+                            id="length"
+                            value="500"
+                            min="0.001"
+                            step="any"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="width">Ширина, мм</label>
+                        <input
+                            type="number"
+                            id="width"
+                            value="200"
+                            min="0.001"
+                            step="any"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="thickness">Толщина, мм</label>
+                        <input
+                            type="number"
+                            id="thickness"
+                            value="10"
+                            min="0.001"
+                            step="any"
+                            required>
+                    </div>
+
+                </div>
+
+                <!-- Кнопки управления -->
+                <div class="actions">
+                    <button type="submit" id="calculate">
+                        Рассчитать
+                    </button>
+
+                    <button type="reset" id="reset">
+                        Сбросить
+                    </button>
+                </div>
+
+                <!-- Сообщения об ошибках -->
+                <p id="error-message" role="alert"></p>
+
+            </form>
+        </section>
+
+        <!-- Результаты расчёта -->
+        <section class="result-panel">
+            <h2>Результаты расчёта</h2>
+
+            <div class="mass-result" aria-live="polite">
+                <p>Расчётная масса</p>
+                <strong id="mass">—</strong>
+                <span>кг</span>
+            </div>
+
+            <div class="result-row">
+                <span>Объём детали:</span>
+                <span id="volume">—</span>
+                <span>см³</span>
+            </div>
+
+            <div class="result-row">
+                <span>Плотность материала:</span>
+                <span id="density">—</span>
+                <span>кг/м³</span>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Нижняя часть страницы -->
+    <footer class="app-footer">
+        <p>VIBE FORGE | 2026</p>
+    </footer>
+
+</body>
+</html>
